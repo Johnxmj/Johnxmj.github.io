@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mingjie Xu | Statistics &amp; Causal Learning</title>
+  <meta name="description" content="Academic and engineering homepage of Mingjie Xu, undergraduate in Statistics at Fudan University focusing on causal learning and statistical modeling.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mjxu-theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="nav-inner">
+      <a href="#top" class="brand-mark" data-bind="name">Mingjie Xu</a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#research">Research</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#background">Background</a></li>
+        </ul>
+      </nav>
+      <div class="segmented-control theme-switch" role="radiogroup" aria-label="Color theme">
+        <label class="segmented-option">
+          <input type="radio" name="theme-mode" value="light" checked>
+          <span class="segmented-label">Light</span>
+        </label>
+        <label class="segmented-option">
+          <input type="radio" name="theme-mode" value="dark">
+          <span class="segmented-label">Dark</span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell" id="top">
+    <section class="opening-folio" aria-labelledby="page-owner-name">
+      <div class="folio-copy">
+        <h1 class="folio-title" id="page-owner-name" data-bind="name">Mingjie Xu</h1>
+        <p class="folio-affiliation" id="folio-affiliation">Undergraduate in Statistics, Fudan University</p>
+        <div class="folio-bio" id="folio-bio">
+          <p>I am an undergraduate student in Statistics at Fudan University. My academic interests center on causal learning, sequential experimental design, and statistical decision-making under uncertainty.</p>
+          <p>Currently, I work on transformer-based policy architectures and Bayesian benchmark environments for sequential causal interventions, connecting statistical causal inference with closed-loop learning systems.</p>
+        </div>
+        <ul class="folio-interests" id="folio-interests">
+          <li>Causal Learning &amp; Sequential Interventions</li>
+          <li>Bayesian Experimental Design</li>
+          <li>Statistical Modeling &amp; Optimization</li>
+          <li>Policy Distillation &amp; Decision Transformers</li>
+        </ul>
+        <div class="folio-actions">
+          <a href="mailto:19121828878@163.com" class="primary-cta" id="primary-email-cta">Email Mingjie</a>
+          <div class="inline-profile-links" id="profile-optional-links">
+            <a href="https://github.com/Johnxmj" target="_blank" rel="noopener noreferrer">GitHub @Johnxmj</a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="causal-stage" id="causal-stage" data-regime="interventional" aria-label="Sequential causal intervention diagram">
+        <div class="stage-header">
+          <p class="stage-title">Causal intervention schematic</p>
+          <div class="segmented-control" role="radiogroup" aria-label="Inference regime">
+            <label class="segmented-option">
+              <input type="radio" name="causal-regime" value="interventional" checked>
+              <span class="segmented-label">do(A_t)</span>
+            </label>
+            <label class="segmented-option">
+              <input type="radio" name="causal-regime" value="observational">
+              <span class="segmented-label">P(O_t | A_t)</span>
+            </label>
+          </div>
+        </div>
+
+        <svg class="causal-svg" viewBox="0 0 420 234" role="img" aria-label="Directed acyclic graph comparing observational confounding and surgical causal intervention">
+          <defs>
+            <marker id="arrow-causal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--graph-causal)"/>
+            </marker>
+            <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--graph-confounder)"/>
+            </marker>
+          </defs>
+
+          <!-- Confounder U edges -->
+          <path class="edge-confounder edge-confounder-to-action" d="M 255 48 Q 222 78 209 108" fill="none" marker-end="url(#arrow-muted)"/>
+          <path class="edge-confounder" d="M 287 48 Q 320 78 333 110" fill="none" marker-end="url(#arrow-muted)"/>
+
+          <!-- Surgical intervention cut mark on U -> A_t -->
+          <g class="do-cut-mark">
+            <line x1="220" y1="73" x2="236" y2="85" stroke="var(--graph-causal)" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="222" y1="86" x2="234" y2="72" stroke="var(--graph-causal)" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+
+          <!-- Goal G_t -> Action A_t -> Observation O_t -->
+          <line class="edge-causal" x1="95" y1="136" x2="175" y2="136" marker-end="url(#arrow-causal)"/>
+          <line class="edge-causal" x1="231" y1="136" x2="311" y2="136" marker-end="url(#arrow-causal)"/>
+
+          <!-- Posterior feedback O_t -> Next Policy step -->
+          <path class="edge-causal" d="M 338 186 Q 271 212 208 186" fill="none" stroke-dasharray="4 4" marker-end="url(#arrow-causal)"/>
+
+          <!-- Nodes -->
+          <circle class="node-circle" cx="271" cy="34" r="20"/>
+          <text x="271" y="39" text-anchor="middle" font-weight="600">U</text>
+          <text class="svg-sublabel" x="301" y="39">Confounder</text>
+
+          <circle class="node-circle" cx="70" cy="136" r="23"/>
+          <text x="70" y="141" text-anchor="middle" font-weight="600">G_t</text>
+
+          <circle class="node-circle node-intervention" cx="204" cy="136" r="25"/>
+          <text x="204" y="141" text-anchor="middle" font-weight="700">A_t</text>
+
+          <circle class="node-circle" cx="338" cy="136" r="23"/>
+          <text x="338" y="141" text-anchor="middle" font-weight="600">O_t</text>
+
+          <text class="svg-sublabel" x="70" y="177" text-anchor="middle">Goal</text>
+          <text class="svg-sublabel" x="204" y="177" text-anchor="middle">Action</text>
+          <text class="svg-sublabel" x="338" y="177" text-anchor="middle">Outcome</text>
+          <text class="svg-sublabel" x="271" y="222" text-anchor="middle">Posterior update</text>
+        </svg>
+
+        <p class="stage-caption" id="stage-caption">
+          Under surgical intervention do(A_t), incoming confounding paths from latent structure U into A_t are severed, isolating causal effects along Goal-Action-Observation trajectories.
+        </p>
+      </aside>
+    </section>
+
+    <section class="content-section" id="research" aria-labelledby="heading-research">
+      <div class="section-header">
+        <h2 class="section-heading" id="heading-research">Research &amp; Quantitative Projects</h2>
+        <div class="segmented-control" role="radiogroup" aria-label="Filter projects">
+          <label class="segmented-option">
+            <input type="radio" name="work-filter" value="all" checked>
+            <span class="segmented-label">All</span>
+          </label>
+          <label class="segmented-option">
+            <input type="radio" name="work-filter" value="causal">
+            <span class="segmented-label">Causal learning</span>
+          </label>
+          <label class="segmented-option">
+            <input type="radio" name="work-filter" value="modeling">
+            <span class="segmented-label">Modeling</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="entry-list" id="research-list">
+        <article class="entry-item" data-category="causal">
+          <div class="entry-meta">
+            <span class="entry-period">2026 to Present</span>
+            <span class="entry-status">Ongoing Research</span>
+          </div>
+          <div class="entry-body">
+            <h3 class="entry-title">CausalTransformer: Sequential Causal Intervention and Policy Learning</h3>
+            <p class="entry-summary">
+              Developing a reproducible training and closed-loop evaluation scaffold for sequential causal-intervention experiments. The framework couples an exact Bayesian solver over Goal-Action-Observation trajectories with transformer behavior cloning and policy distillation across structured intervention benchmarks.
+            </p>
+            <p class="entry-methods">
+              Sequential causal inference · Bayesian belief updates · Behavior cloning &amp; policy distillation · PyTorch &amp; Hydra
+            </p>
+            <div class="entry-links">
+              <span class="entry-note">Active research project (repository currently private)</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry-item" data-category="modeling">
+          <div class="entry-meta">
+            <span class="entry-period">Undergraduate Practice</span>
+            <span class="entry-status">Competition &amp; Applied Statistics</span>
+          </div>
+          <div class="entry-body">
+            <h3 class="entry-title">Mathematical Modeling Competitions (CUMCM)</h3>
+            <p class="entry-summary">
+              Built statistical estimation, mathematical optimization, and computational simulation pipelines for open-ended real-world systems in the Contemporary Undergraduate Mathematical Contest in Modeling, translating domain hypotheses into verifiable quantitative models.
+            </p>
+            <p class="entry-methods">
+              Statistical estimation · Mathematical optimization · Stochastic simulation · Scientific Python
+            </p>
+            <div class="entry-links">
+              <span class="entry-note">Team modeling, algorithm implementation, and technical paper writing</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-section" id="publications" aria-labelledby="heading-publications">
+      <div class="section-header">
+        <h2 class="section-heading" id="heading-publications">Publications &amp; Preprints</h2>
+      </div>
+      <div id="publications-container">
+        <p class="publication-placeholder">
+          Working papers on sequential causal intervention and policy distillation are currently in preparation. Preprints and replication packages will appear in this section upon release.
+        </p>
+      </div>
+    </section>
+
+    <section class="content-section" id="background" aria-labelledby="heading-education">
+      <div class="two-column-ledger">
+        <div>
+          <h2 class="section-heading" id="heading-education">Education</h2>
+          <div class="entry-list" id="education-list">
+            <article class="entry-item entry-item--compact">
+              <h3 class="entry-title">Fudan University · Undergraduate in Statistics</h3>
+              <p class="entry-methods">
+                Core training in probability theory, mathematical statistics, regression analysis, stochastic processes, and statistical computing.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="section-heading" id="heading-contact">Contact &amp; Coordinates</h2>
+          <ul class="ledger-list">
+            <li>
+              <span class="ledger-key">Affiliation</span>
+              <span>Department of Statistics, Fudan University</span>
+            </li>
+            <li>
+              <span class="ledger-key">Location</span>
+              <span>Shanghai, China</span>
+            </li>
+            <li>
+              <span class="ledger-key">Email</span>
+              <a href="mailto:19121828878@163.com" id="contact-email-link">19121828878@163.com</a>
+            </li>
+            <li>
+              <span class="ledger-key">GitHub</span>
+              <a href="https://github.com/Johnxmj" target="_blank" rel="noopener noreferrer">github.com/Johnxmj</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 <span data-bind="name">Mingjie Xu</span>. Fudan University.</span>
+    <span>Built as a lightweight, data-driven academic folio.</span>
+  </footer>
+
+  <script src="site-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
